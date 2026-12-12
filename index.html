@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hansika Keerthi | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b0b16;
+    --card: #151527;
+    --text: #ffffff;
+    --muted: #aaaac0;
+    --accent: #a78bfa;
+    --accent2: #38bdf8;
+    --border: #292943;
+}
+
+body.light {
+    --bg: #f5f5ff;
+    --card: #ffffff;
+    --text: #17172b;
+    --muted: #62627a;
+    --border: #dedeee;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--bg);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+#themeBtn, .menuBtn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 9px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.menuBtn {
+    display: none;
+}
+
+section {
+    padding: 100px 9%;
+    scroll-margin-top: 65px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.hero h3 {
+    color: var(--accent2);
+    font-weight: 400;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin: 15px 0;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #a78bfa, #38bdf8);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.typing {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #8b5cf6, #0ea5e9);
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #8b5cf655;
+}
+
+.outline {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--accent);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 35px;
+    border-radius: 16px;
+    line-height: 2;
+    color: var(--muted);
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat h2 {
+    color: var(--accent);
+    font-size: 30px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: var(--accent);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.card .tag {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #8b5cf622;
+    color: var(--accent);
+    margin-top: 15px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.skill {
+    margin-bottom: 23px;
+}
+
+.skill p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.bar {
+    height: 9px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
+
+.education {
+    border-left: 3px solid var(--accent);
+    padding: 10px 25px;
+    margin: auto;
+    max-width: 700px;
+}
+
+.education h3 {
+    color: var(--accent);
+}
+
+.education p {
+    color: var(--muted);
+    margin: 8px 0 25px;
+}
+
+.cert {
+    text-align: center;
+}
+
+.cert .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+    background: var(--card);
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px 0;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.contact-links a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.7s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 5%;
+        width: 90%;
+        flex-direction: column;
+        background: var(--card);
+        padding: 25px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menuBtn {
+        display: inline-block;
+    }
+
+    section {
+        padding: 85px 6%;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">HK.</div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div>
+        <button id="themeBtn" onclick="toggleTheme()">☀️</button>
+        <button class="menuBtn" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <h3>Hello, I'm</h3>
+    <h1 class="gradient">Hansika Keerthi</h1>
+    <h2>I'm a <span class="typing" id="typing"></span></h2>
+
+    <p>
+        A passionate Computer Science undergraduate who loves
+        technology, problem-solving and building meaningful
+        digital experiences.
+    </p>
+
+    <div class="buttons">
+        <a href="#projects" class="btn">Explore My Work</a>
+        <a href="#contact" class="btn outline">Contact Me</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-content reveal">
+        I am a B.Tech Computer Science and Engineering student
+        passionate about software development and emerging
+        technologies.
+
+        <br><br>
+
+        I have explored programming, web development, database
+        management, artificial intelligence and computer vision.
+
+        <br><br>
+
+        I enjoy learning new technologies, participating in
+        technical activities and creating projects that solve
+        real-world problems.
+
+        <div class="stats">
+            <div class="stat">
+                <h2>8.37</h2>
+                <p>CGPA</p>
+            </div>
+
+            <div class="stat">
+                <h2>3+</h2>
+                <p>Projects</p>
+            </div>
+
+            <div class="stat">
+                <h2>3rd</h2>
+                <p>Year B.Tech</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="grid reveal">
+
+        <div class="card">
+            <h3>Programming</h3>
+
+            <div class="skill">
+                <p><span>Python</span></p>
+                <div class="bar"><div class="fill" data-width="80%"></div></div>
+            </div>
+
+            <div class="skill">
+                <p><span>Java</span></p>
+                <div class="bar"><div class="fill" data-width="70%"></div></div>
+            </div>
+
+            <div class="skill">
+                <p><span>C</span></p>
+                <div class="bar"><div class="fill" data-width="70%"></div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Web Technologies</h3>
+
+            <div class="skill">
+                <p><span>HTML</span></p>
+                <div class="bar"><div class="fill" data-width="85%"></div></div>
+            </div>
+
+            <div class="skill">
+                <p><span>CSS</span></p>
+                <div class="bar"><div class="fill" data-width="80%"></div></div>
+            </div>
+
+            <div class="skill">
+                <p><span>JavaScript</span></p>
+                <div class="bar"><div class="fill" data-width="70%"></div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Core Concepts</h3>
+            <p>
+                Data Structures and Algorithms<br><br>
+                Object-Oriented Programming<br><br>
+                Database Management Systems<br><br>
+                Operating Systems
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Other Technologies</h3>
+            <p>
+                SQL<br><br>
+                Machine Learning<br><br>
+                Computer Vision<br><br>
+                Git and GitHub
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <div class="education reveal">
+        <h3>B.Tech - Computer Science and Engineering</h3>
+        <p>
+            MAWA<br>
+            Third Year<br>
+            CGPA: 8.37
+        </p>
+
+        <h3>Academic Interests</h3>
+        <p>
+            Software Engineering | Artificial Intelligence |
+            Web Development | Cloud Computing
+        </p>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="grid reveal">
+
+        <div class="card">
+            <h3>🍽️ CampusCravings</h3>
+            <p>
+                A college canteen reservation system designed
+                to reduce waiting time and help students reserve
+                tables along with food orders.
+            </p>
+            <span class="tag">Web Development</span>
+            <span class="tag">Database</span>
+        </div>
+
+        <div class="card">
+            <h3>🤖 AI Face Attendance</h3>
+            <p>
+                An AI-powered face recognition attendance
+                system that identifies registered students
+                and automatically marks attendance while
+                preventing duplicate entries.
+            </p>
+            <span class="tag">Python</span>
+            <span class="tag">Computer Vision</span>
+        </div>
+
+        <div class="card">
+            <h3>💻 MemoryFlow</h3>
+            <p>
+                An interactive Operating System memory
+                management visualizer demonstrating paging,
+                segmentation, swapping and memory allocation.
+            </p>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+    <h2 class="section-title">Certifications & <span>Achievements</span></h2>
+
+    <div class="grid reveal">
+
+        <div class="card cert">
+            <div class="icon">🏅</div>
+            <h3>NPTEL</h3>
+            <p>Leadership and Team Effectiveness</p>
+        </div>
+
+        <div class="card cert">
+            <div class="icon">📘</div>
+            <h3>NPTEL</h3>
+            <p>Public Management</p>
+        </div>
+
+        <div class="card cert">
+            <div class="icon">🎵</div>
+            <h3>AI Music Competition</h3>
+            <p>Selected for the second round</p>
+        </div>
+
+        <div class="card cert">
+            <div class="icon">💡</div>
+            <h3>Research Honours</h3>
+            <p>Shortlisted for the Research Honours Programme</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+
+    <div class="contact-box reveal">
+        <h3>Let's Connect!</h3>
+
+        <p>
+            I'm interested in learning, collaborating,
+            exploring internship opportunities and
+            building innovative projects.
+        </p>
+
+        <div class="contact-links">
+            <a href="mailto:YOUR_EMAIL@gmail.com">📧 Email</a>
+            <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+            <a href="https://github.com/" target="_blank">GitHub</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Designed & Built with ❤️ by Hansika Keerthi</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script>
+
+// Typing animation
+const words = [
+    "CSE Student",
+    "Web Developer",
+    "Tech Enthusiast",
+    "Problem Solver"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const element = document.getElementById("typing");
+    const word = words[wordIndex];
+
+    element.textContent = word.substring(0, charIndex);
+
+    if (!deleting) {
+        charIndex++;
+
+        if (charIndex > word.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1000);
+            return;
+        }
+    } else {
+        charIndex--;
+
+        if (charIndex < 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            charIndex = 0;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 50 : 100);
+}
+
+typeEffect();
+
+// Theme toggle
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    const btn = document.getElementById("themeBtn");
+
+    btn.textContent = document.body.classList.contains("light")
+        ? "🌙" : "☀️";
+}
+
+// Mobile menu
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+// Close menu after clicking navigation link
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+    });
+});
+
+// Scroll reveal animation
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// Animate skill bars when visible
+const skillObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.querySelectorAll(".fill").forEach(bar => {
+                bar.style.width = bar.dataset.width;
+            });
+            skillObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll("#skills .card").forEach(card => {
+    skillObserver.observe(card);
+});
+
+</script>
+
+</body>
+</html>
